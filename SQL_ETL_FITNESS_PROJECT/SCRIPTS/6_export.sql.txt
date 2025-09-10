@@ -1,0 +1,16 @@
+-- Export final clean data to CSV (adjust paths)
+SELECT * FROM users
+INTO OUTFILE 'C:/Users/DELL/Documents/final_users.csv'
+FIELDS TERMINATED BY ',' ENCLOSED BY '"' LINES TERMINATED BY '\n';
+
+SELECT * FROM workouts
+INTO OUTFILE 'C:/Users/DELL/Documents/final_workouts.csv'
+FIELDS TERMINATED BY ',' ENCLOSED BY '"' LINES TERMINATED BY '\n';
+
+SELECT * FROM heartrate
+INTO OUTFILE 'C:/Users/DELL/Documents/final_heartrate.csv'
+FIELDS TERMINATED BY ',' ENCLOSED BY '"' LINES TERMINATED BY '\n';
+
+SELECT * FROM etl_audit
+INTO OUTFILE 'C:/Users/DELL/Documents/etl_audit.csv'
+FIELDS TERMINATED BY ',' ENCLOSED BY '"' LINES TERMINATED BY '\n';

@@ -1,0 +1,28 @@
+-- Log row counts into audit after insert
+DELIMITER $$
+
+CREATE TRIGGER after_users_insert
+AFTER INSERT ON users
+FOR EACH ROW
+BEGIN
+    INSERT INTO etl_audit (table_name, rows_inserted)
+    VALUES ('users', 1);
+END $$
+
+CREATE TRIGGER after_workouts_insert
+AFTER INSERT ON workouts
+FOR EACH ROW
+BEGIN
+    INSERT INTO etl_audit (table_name, rows_inserted)
+    VALUES ('workouts', 1);
+END $$
+
+CREATE TRIGGER after_heartrate_insert
+AFTER INSERT ON heartrate
+FOR EACH ROW
+BEGIN
+    INSERT INTO etl_audit (table_name, rows_inserted)
+    VALUES ('heartrate', 1);
+END $$
+
+DELIMITER ;

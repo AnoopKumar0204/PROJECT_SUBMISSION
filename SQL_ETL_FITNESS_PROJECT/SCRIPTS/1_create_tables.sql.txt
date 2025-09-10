@@ -1,0 +1,35 @@
+-- Create Users table
+CREATE TABLE IF NOT EXISTS users (
+    user_id INT PRIMARY KEY,
+    name VARCHAR(100),
+    email VARCHAR(100)
+);
+
+-- Create Workouts table
+CREATE TABLE IF NOT EXISTS workouts (
+    workout_id INT PRIMARY KEY,
+    user_id INT,
+    workout_type VARCHAR(50),
+    duration_mins INT,
+    calories_burned DECIMAL(8,2),
+    workout_date DATE,
+    FOREIGN KEY (user_id) REFERENCES users(user_id)
+);
+
+-- Create Heart Rate table
+CREATE TABLE IF NOT EXISTS heartrate (
+    hr_id INT AUTO_INCREMENT PRIMARY KEY,
+    user_id INT,
+    bpm INT,
+    reading_time DATETIME,
+    FOREIGN KEY (user_id) REFERENCES users(user_id)
+);
+
+-- Create Audit log table
+CREATE TABLE IF NOT EXISTS etl_audit (
+    audit_id INT AUTO_INCREMENT PRIMARY KEY,
+    table_name VARCHAR(50),
+    rows_inserted INT,
+    load_time TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+

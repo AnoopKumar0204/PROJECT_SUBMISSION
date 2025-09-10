@@ -1,0 +1,24 @@
+-- Remove duplicate users
+DELETE su FROM staging_users su
+JOIN (
+    SELECT user_id, MIN(user_id) AS keep_id
+    FROM staging_users
+    GROUP BY user_id
+) x ON su.user_id = x.user_id AND su.user_id > x.keep_id;
+
+-- Remove users with NULL IDs or names
+DELETE FROM staging_users WHERE user_id IS NULL OR name IS NULL;
+
+-- Remove duplicate workouts
+DELETE sw FROM staging_workouts sw
+JOIN (
+    SELECT workout_id, MIN(workout_id) AS keep_id
+    FROM staging_workouts
+    GROUP BY workout_id
+) x ON sw.workout_id = x.workout_id AND sw.workout_id > x.keep_id;
+
+-- Remove workouts with invalid dates
+DELETE FROM staging_workouts WHERE workout_date IS NULL;
+
+-- Clean heart rate: remove impossible values
+DELETE FROM staging_heartrate WHERE heart_rate < 30 OR heart_rate > 220;

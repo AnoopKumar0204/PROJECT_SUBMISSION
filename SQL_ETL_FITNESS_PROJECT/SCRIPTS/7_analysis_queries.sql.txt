@@ -1,0 +1,30 @@
+-- Total users
+SELECT COUNT(*) AS total_users FROM users;
+
+-- Most popular workout type
+SELECT workout_type, COUNT(*) AS total_sessions
+FROM workouts
+GROUP BY workout_type
+ORDER BY total_sessions DESC
+LIMIT 1;
+
+-- Top 5 users by calories burned
+SELECT u.name, SUM(w.calories_burned) AS total_calories
+FROM users u
+JOIN workouts w ON u.user_id = w.user_id
+GROUP BY u.name
+ORDER BY total_calories DESC
+LIMIT 5;
+
+-- Average heart rate per user
+SELECT u.name, ROUND(AVG(h.bpm),1) AS avg_bpm
+FROM heartrate h
+JOIN users u ON h.user_id = u.user_id
+GROUP BY u.name;
+
+-- Day with highest calories burned
+SELECT workout_date, SUM(calories_burned) AS total_calories
+FROM workouts
+GROUP BY workout_date
+ORDER BY total_calories DESC
+LIMIT 1;

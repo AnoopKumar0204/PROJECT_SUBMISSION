@@ -1,0 +1,35 @@
+-- Create staging tables
+CREATE TABLE IF NOT EXISTS staging_users (
+    user_id INT,
+    name VARCHAR(100),
+    email VARCHAR(100)
+);
+
+CREATE TABLE IF NOT EXISTS staging_workouts (
+    workout_id INT,
+    user_id INT,
+    workout_type VARCHAR(50),
+    duration_mins INT,
+    calories_burned DECIMAL(8,2),
+    workout_date DATE
+);
+
+CREATE TABLE IF NOT EXISTS staging_heartrate (
+    log_id INT,
+    user_id INT,
+    timestamp DATETIME,
+    heart_rate INT
+);
+
+-- Load CSVs (update file paths as needed)
+LOAD DATA LOCAL INFILE 'C:/Users/DELL/Documents/staging_users.csv'
+INTO TABLE staging_users
+FIELDS TERMINATED BY ',' IGNORE 1 ROWS;
+
+LOAD DATA LOCAL INFILE 'C:/Users/DELL/Documents/staging_workouts.csv'
+INTO TABLE staging_workouts
+FIELDS TERMINATED BY ',' IGNORE 1 ROWS;
+
+LOAD DATA LOCAL INFILE 'C:/Users/DELL/Documents/staging_heartrate.csv'
+INTO TABLE staging_heartrate
+FIELDS TERMINATED BY ',' IGNORE 1 ROWS;
